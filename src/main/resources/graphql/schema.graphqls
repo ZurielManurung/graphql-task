@@ -1,0 +1,36 @@
+type Brand {
+    id: ID
+    name: String
+    country: String
+    establishedAt: String
+}
+
+type Type {
+    id: ID
+    name: String
+}
+
+type Car {
+    id: ID
+    name: String
+    type: Type
+    brand: Brand
+    color: String
+    transmission: String
+    isElectric: Boolean
+}
+
+type CarCatalogue {
+    id: ID
+    ready: Boolean
+    price: Int
+    stock: Int
+    car: Car
+}
+
+type Query{
+    getCars: [Car]
+    getCarById(id: ID): Car
+    getCatalogues: [CarCatalogue]
+    getCatalogueById(id: ID): CarCatalogue
+}
